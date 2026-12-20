@@ -1,0 +1,16 @@
+pandas
+numpy
+matplotlib
+plotly
+streamlit
+cvxpy
+scikit-learn
+requests
+openpyxl
+meteostat
+python-dateutil
+pyyaml
+gridstatus
+beautifulsoup4
+lxml
+xmltodict
