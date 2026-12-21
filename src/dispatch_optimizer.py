@@ -3,6 +3,9 @@ import numpy as np
 import pandas as pd
 from typing import Optional
 
+from battery_config import BatteryConfig  
+from clean_prices import to_pacific_time 
+
 
 def run_perfect_foresight_dispatch(
     prices: pd.DataFrame,
@@ -15,6 +18,8 @@ def run_perfect_foresight_dispatch(
     degradation_cost_per_mwh: float = 0.0,
     maximum_equivalent_cycles:
         Optional[float]= None,
+    # block charging and discharging in the same hour
+    prevent_simultaneous: bool = False,    
 ) -> pd.DataFrame:
     prices = (
         prices.copy()
@@ -191,13 +196,36 @@ def run_perfect_foresight_dispatch(
             <= maximum_discharge_throughput
         )
 
+    # one on/off switch per hour so the battery can't do both in one hour
+    solver = cp.CLARABEL
+
+    if prevent_simultaneous:
+        charge_mode = cp.Variable(
+            number_of_intervals,
+            boolean=True,
+        )
+
+        constraints.append(
+            charge_mwh
+            <= maximum_interval_energy_mwh
+            * charge_mode
+        )
+
+        constraints.append(
+            discharge_mwh
+            <= maximum_interval_energy_mwh
+            * (1 - charge_mode)
+        )
+
+        solver = cp.SCIPY
+
     problem = cp.Problem(
         cp.Maximize(net_revenue),
         constraints,
     )
 
     problem.solve(
-        solver=cp.CLARABEL
+        solver=solver
     )
 
     if problem.status not in {
@@ -255,6 +283,92 @@ def run_perfect_foresight_dispatch(
 
     result["strategy"] = (
         "perfect_foresight"
+    )
+
+    return result
+
+
+# Revenue of a schedule at given prices. Used to score a schedule
+# planned on forecast prices against actual prices.
+def schedule_revenue(
+    price,
+    charge_mwh,
+    discharge_mwh,
+    degradation_cost_per_mwh=0.0,
+):
+    price = np.asarray(price, dtype=float)
+    charge_mwh = np.asarray(charge_mwh, dtype=float)
+    discharge_mwh = np.asarray(discharge_mwh, dtype=float)
+
+    return (
+        price * (discharge_mwh - charge_mwh)
+        - degradation_cost_per_mwh * discharge_mwh
+    )
+
+
+# Best schedule for one day of prices (actual or forecast).
+# Starts and ends at the same SOC, per-day cycle cap, no simultaneous
+# charge/discharge.
+def solve_day(
+    price,
+    battery: BatteryConfig,
+) -> pd.DataFrame:
+    price = np.asarray(price, dtype=float)
+
+    day_prices = pd.DataFrame(
+        {
+            "timestamp": np.arange(len(price)),
+            "hub": "day",
+            "price": price,
+        }
+    )
+
+    return run_perfect_foresight_dispatch(
+        day_prices,
+        energy_capacity_mwh=battery.energy_capacity_mwh,
+        power_capacity_mw=battery.power_capacity_mw,
+        round_trip_efficiency=battery.round_trip_efficiency,
+        initial_soc_mwh=battery.start_soc_mwh,
+        terminal_soc_mwh=battery.start_soc_mwh,
+        degradation_cost_per_mwh=battery.degradation_cost_per_mwh,
+        maximum_equivalent_cycles=battery.max_cycles_per_day,
+        prevent_simultaneous=True,
+    )
+
+
+# Perfect-foresight dispatch solved one day at a time, so each day
+# is independent.
+def run_daily_dispatch(
+    prices: pd.DataFrame,
+    battery: BatteryConfig,
+) -> pd.DataFrame:
+    prices = (
+        prices.copy()
+        .sort_values("timestamp")
+        .reset_index(drop=True)
+    )
+
+    day = to_pacific_time(prices["timestamp"]).dt.date
+
+    daily_results = []
+
+    for _, day_prices in prices.groupby(day):
+        schedule = solve_day(day_prices["price"], battery)
+
+        # Put the real timestamps and hub back on.
+        schedule["timestamp"] = day_prices["timestamp"].array
+        schedule["hub"] = day_prices["hub"].to_numpy()
+
+        daily_results.append(schedule)
+
+    result = pd.concat(daily_results, ignore_index=True)
+
+    result["cumulative_revenue"] = (
+        result["net_revenue"].cumsum()
+    )
+
+    result["strategy"] = (
+        "perfect_foresight_daily"
     )
 
     return result

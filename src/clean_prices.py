@@ -12,6 +12,16 @@ HUB_NAME_MAP = {
 }
 
 
+def to_pacific_time(timestamps):
+    """
+    Turn a column of timestamps into proper California-time datetimes.
+
+    California switches between UTC-8 (winter) and UTC-7 (summer). Converting to UTC first 
+    and then back to US/Pacific gives a datetime column that handles both offsets.
+    """
+    return pd.to_datetime(timestamps, utc=True).dt.tz_convert("US/Pacific")
+
+
 def clean_gridstatus_lmp(df, hubs=None):
     """
     Standardize GridStatus CAISO LMP output for battery dispatch modeling.
@@ -26,7 +36,8 @@ def clean_gridstatus_lmp(df, hubs=None):
         raise ValueError(f"GridStatus LMP data is missing columns: {missing}")
 
     clean = df.copy()
-    clean["timestamp"] = pd.to_datetime(clean["Interval Start"])
+    # CHANGED (timestamp fix): see to_pacific_time() above.
+    clean["timestamp"] = to_pacific_time(clean["Interval Start"])
     clean["price"] = pd.to_numeric(clean["LMP"], errors="coerce")
     clean["node"] = clean["Location"].astype(str)
     clean["hub"] = clean["node"].map(HUB_NAME_MAP).fillna(clean["node"])
@@ -71,7 +82,9 @@ def load_clean_prices(file_path="data/processed/caiso_lmp_clean.csv", hub="SP15"
     if not prices_path.exists():
         raise FileNotFoundError(f"No clean price file found at {prices_path}")
 
-    prices = pd.read_csv(prices_path, parse_dates=["timestamp"])
+    # CHANGED (timestamp fix): parse_dates broke on mixed DST offsets.
+    prices = pd.read_csv(prices_path)
+    prices["timestamp"] = to_pacific_time(prices["timestamp"])
 
     if hub:
         prices = prices[prices["hub"].str.upper() == hub.upper()].copy()
