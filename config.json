@@ -1,0 +1,9 @@
+{
+  "start": "2025-01-01",
+  "validation_start": "2025-07-01",
+  "test_start": "2025-07-15",
+  "end": "2025-08-15",
+  "area": "CA ISO-TAC",
+  "timezone": "America/Los_Angeles",
+  "publication_lag_hours": 2
+}
