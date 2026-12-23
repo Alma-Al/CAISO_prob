@@ -1,0 +1,1 @@
+Verified all 473,040 hourly dispatch rows: binary commitments, per-unit capacities, continuing-unit ramps, daily startup reset, nonnegative service quantities, emergency capacity, and cost coefficients.

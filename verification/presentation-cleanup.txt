@@ -1,0 +1,1 @@
+Preserved all 251 existing scientific source/config/data files byte-for-byte. Rebuilt five figures and four report-facing tables; updated notebook, reporting code, README, and archive. Removed preliminary draft, two superseded figures, and cache files from final project. Older separate experiments remain outside this annual project.

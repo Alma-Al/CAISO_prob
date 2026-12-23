@@ -1,0 +1,4 @@
+/Users/aa/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/cy/k__0m51n1nq5743gx040k6gr0000gr/T/matplotlib-oihm0pah because there was an issue with the default path (/Users/aa/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+Verified all values in four report tables against full-precision scientific results; 6 forecasts, 9 uncertainty rows, 15 scheduling rows, 9 fleet comparisons, and five embedded notebook figures. Scientific-source/data/config fingerprints are checked separately by verify_results.py.

@@ -1,0 +1,16 @@
+Model,Scheduling policy,Operating cost ($million/day),Emergency energy (MWh/day),Unmet energy (MWh/day)
+Bayesian AR (up to 6 months),Mean-only,18.75464587841096,1725.158630136989,107.74597260273988
+Bayesian AR (up to 6 months),Scenarios: original uncertainty,17.672726897013703,494.03512328767187,34.171397260274034
+Bayesian AR (up to 6 months),Scenarios: CRPS-selected uncertainty,17.485243136657537,262.91293150684953,16.518246575342502
+Bayesian AR (up to 6 months),Scenarios: economically selected uncertainty,17.574045543863015,398.0680000000005,49.47276712328773
+Bayesian AR (up to 6 months),Mean + tuned reserve margin,17.579504653616436,421.2453150684937,58.23134246575349
+Bayesian AR (28 days),Mean-only,18.631972378876714,1602.1322191780844,124.8874520547947
+Bayesian AR (28 days),Scenarios: original uncertainty,17.57012631950685,398.0772054794527,39.99945205479458
+Bayesian AR (28 days),Scenarios: CRPS-selected uncertainty,17.485881155780824,316.7495342465757,39.99945205479458
+Bayesian AR (28 days),Scenarios: economically selected uncertainty,17.533067413534248,389.7521643835621,58.23134246575349
+Bayesian AR (28 days),Mean + tuned reserve margin,17.596316477589042,452.3998356164389,58.23134246575349
+GP,Mean-only,18.6634821140274,1650.1208219178106,123.2183013698632
+GP,Scenarios: original uncertainty,17.292842798356165,64.11534246575354,0.7530958904109641
+GP,Scenarios: CRPS-selected uncertainty,17.451582285671233,272.6244931506853,21.274082191780863
+GP,Scenarios: economically selected uncertainty,17.487912754931507,331.28400000000045,29.59156164383566
+GP,Mean + tuned reserve margin,17.600562082767127,468.3236712328774,58.23134246575349

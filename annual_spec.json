@@ -1,0 +1,56 @@
+{
+  "evaluation_start": "2025-01-01",
+  "evaluation_end_exclusive": "2026-01-01",
+  "refit_frequency": "monthly",
+  "training_months": 6,
+  "validation_days": 14,
+  "models": [
+    "bayesian_ar",
+    "bayesian_ar_28d",
+    "gaussian_process"
+  ],
+  "baselines": [
+    "rolling_15d_hourly",
+    "rolling_15d_flat",
+    "seasonal_naive"
+  ],
+  "rolling_average_hours": 360,
+  "uncertainty_scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "reserve_fractions": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "capacity_scales": [
+    0.9,
+    1.0,
+    1.1
+  ],
+  "predictive_draws": 2000,
+  "planning_scenarios": 24,
+  "gp_window_hours": 672,
+  "emergency_capacity_fraction": 0.08,
+  "emergency_cost_per_mwh": 1000.0,
+  "shortage_penalty_per_mwh": 10000.0,
+  "economic_tie_tolerance_dollars_per_day": 1.0,
+  "statistical_tie_tolerance_mw": 1e-09,
+  "ar_seed": 20261221,
+  "gp_seed": 20261222,
+  "fleet_reference": "peak available before first validation origin; fixed across all months",
+  "evaluation_status": "exploratory retrospective expansion; July/August 2025 previously examined",
+  "daylight_saving": "include 23/25-hour days; weekly baseline falls back to elapsed 168h only for ambiguous/nonexistent local weekly lag",
+  "validation_gap_days": 1,
+  "selection_timing": "14 completed validation days end before forecast-origin calendar day; all outcomes plus lag available before first monthly forecast",
+  "initial_training_note": "Contiguous observed history begins 2024-09-01. First monthly AR fits use shorter warm-up history, growing to a six-month rolling maximum. Missing 2024-08-31 17:00 UTC was confirmed by targeted CAISO query and excluded by starting after it; no imputation."
+}

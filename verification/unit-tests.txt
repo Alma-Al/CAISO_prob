@@ -1,0 +1,19 @@
+test_ar_variable_length_days_and_serialization (test_annual.AnnualTests) ... ok
+test_full_year_retains_dst_and_8760_hours (test_annual.AnnualTests) ... ok
+test_gp_variable_length_days_and_no_future_leak (test_annual.AnnualTests) ... ok
+test_monthly_splits_and_training_cutoff (test_annual.AnnualTests) ... ok
+test_nine_am_cutoff_last_interval_is_six_to_seven (test_annual.AnnualTests) ... ok
+test_rolling_hourly_and_flat_match_manual_means (test_annual.AnnualTests) ... ok
+test_scenario_mean_and_energy_balance_on_dst_days (test_annual.AnnualTests) ... ok
+test_selector_rejects_eval_and_uses_tie_rule (test_annual.AnnualTests) ... ok
+test_training_cutoff_on_dst_origin_days (test_annual.AnnualTests) ... ok
+test_unavailable_actuals_cannot_change_baselines (test_annual.AnnualTests) ... ok
+test_weekly_dst_fallback_is_explicit (test_annual.AnnualTests) ... ok
+test_merit_dispatch_matches_reference_lp_randomized (test_annual.MeritEquivalenceTests) ... ok
+test_accepted_scores_identical (test_scoring_correction.ScoringCorrectionTests) ... ok
+test_negative_tail_score_without_relaxing_planning (test_scoring_correction.ScoringCorrectionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.432s
+
+OK

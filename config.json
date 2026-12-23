@@ -1,0 +1,11 @@
+{
+  "start": "2024-09-01",
+  "validation_start": "2024-12-17",
+  "test_start": "2025-01-01",
+  "end": "2026-01-01",
+  "area": "CA ISO-TAC",
+  "timezone": "America/Los_Angeles",
+  "forecast_origin_hour": 9,
+  "publication_lag_hours": 2,
+  "validation_end_exclusive": "2024-12-31"
+}

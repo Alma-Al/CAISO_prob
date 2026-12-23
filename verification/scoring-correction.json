@@ -1,0 +1,14 @@
+{
+  "correction": "Statistical scoring permits finite negative predictive tails; physical planning positivity guard unchanged.",
+  "scope": "October replay; eleven completed months retained",
+  "unchanged": [
+    "frozen models",
+    "validation-selected policies",
+    "seeds",
+    "scheduling constraints",
+    "solver settings",
+    "scientific source fingerprints"
+  ],
+  "script_sha256": "4f054717ce6a9b3d9bf97150fd0473551244210dcd9d71403a25f3d7f4022da2",
+  "verification": "14 unit tests; exact original-score equality for accepted distributions; physical guard remains strict"
+}
