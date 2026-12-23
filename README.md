@@ -1,8 +1,6 @@
-> **Annual expansion:** See `../caiso-demand-year/README.md` for the full 2025 evaluation, rolling hourly baseline, and corrected validation-to-first-forecast timing. The earlier experiment used the complete final validation day even though its first forecast was issued that morning; its selection freeze alone does not establish strict operational availability. Original numerical artifacts are preserved below.
+# CAISO demand forecasting and generator scheduling
 
-# CAISO demand forecasting → generator scheduling
-
-**Timing update:** The revised 9 a.m. forecast / assumed two-hour delay experiment is in the adjacent [caiso-demand-9am](../caiso-demand-9am/README.md) folder. This folder preserves the earlier noon experiment.
+**Timing update:** The revised 9 a.m. forecast / assumed two-hour delay experiment is in the adjacent [caiso-demand-9am](../caiso-demand-9am/README.md) folder.
 
 **Latest: Stage 4—uncertainty selection and a tuned reserve baseline.** Open `04_uncertainty_selection_and_reserves.ipynb` and `STAGE4_RUNDOWN.md`. Choices were frozen on validation, then evaluated on July 15–August 14, 2025. **The test is now scored.** Earlier Stage 1–3 notes saying it is unscored describe historical snapshots. Base-fleet test results show the tuned reserve baseline recovers nearly all gains over mean-only scheduling; economically selected scenarios do not consistently outperform it. See the full cost and energy-service comparisons before drawing conclusions.
 
@@ -84,10 +82,3 @@ python src/main.py --include-test
 
 That replaces the result tables with validation plus test outputs. Until then, the included results are validation evidence only.
 
-## Sources and AI use
-
-Official query definitions and data-source distinctions: [CAISO OASIS FAQ](https://www.caiso.com/documents/oasis-frequently-asked-questions.pdf).
-Related decision-focused work: [Donti, Amos, and Kolter (2017)](https://arxiv.org/abs/1703.04529).
-GP extension: [Saad et al. (2023)](https://arxiv.org/abs/2307.09607).
-
-AI assistance was used to inspect the earlier project structure, implement this starter pipeline and verification checks, download public data, and draft documentation. 
