@@ -1,4 +1,10 @@
+> **Annual expansion:** See `../caiso-demand-year/README.md` for the full 2025 evaluation, rolling hourly baseline, and corrected validation-to-first-forecast timing. The earlier experiment used the complete final validation day even though its first forecast was issued that morning; its selection freeze alone does not establish strict operational availability. Original numerical artifacts are preserved below.
+
 # CAISO demand forecasting → generator scheduling
+
+**Timing update:** The revised 9 a.m. forecast / assumed two-hour delay experiment is in the adjacent [caiso-demand-9am](../caiso-demand-9am/README.md) folder. This folder preserves the earlier noon experiment.
+
+**Latest: Stage 4—uncertainty selection and a tuned reserve baseline.** Open `04_uncertainty_selection_and_reserves.ipynb` and `STAGE4_RUNDOWN.md`. Choices were frozen on validation, then evaluated on July 15–August 14, 2025. **The test is now scored.** Earlier Stage 1–3 notes saying it is unscored describe historical snapshots. Base-fleet test results show the tuned reserve baseline recovers nearly all gains over mean-only scheduling; economically selected scenarios do not consistently outperform it. See the full cost and energy-service comparisons before drawing conclusions.
 
 **Latest: Stage 3 GP comparison.** Open `03_gaussian_process_comparison.ipynb` and `STAGE3_RUNDOWN.md` for the four-model A/B comparison and history-window sensitivity. Reproduce with `python src/run_stage3.py`. The held-out test remains unscored.
 
