@@ -84,4 +84,4 @@ Official query definitions and data-source distinctions: [CAISO OASIS FAQ](https
 Related decision-focused work: [Donti, Amos, and Kolter (2017)](https://arxiv.org/abs/1703.04529).
 GP extension: [Saad et al. (2023)](https://arxiv.org/abs/2307.09607).
 
-AI assistance was used to inspect the earlier project structure, implement this starter pipeline and verification checks, download public data, and draft documentation. Review and adapt the code, assumptions, and disclosure to your course requirements. Write the submitted abstract in your own words.
+AI assistance was used to inspect the earlier project structure, implement this starter pipeline and verification checks, download public data, and draft documentation. 
